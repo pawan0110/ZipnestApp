@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public final class DBConnection {
-    private static final String URL = env("DB_URL", "jdbc:postgresql://localhost:5432/Commerce_and_Dark_Store_Services");
+    private static final String URL = env("DB_URL", "jdbc:postgresql://localhost:5432/zipnestdb");
     private static final String USER = env("DB_USER", "postgres");
     private static final String PASSWORD = System.getenv("DB_PASSWORD");
 
