@@ -16,6 +16,7 @@ pipeline {
     stages {
         stage('Build') {
             steps {
+				bat 'whoami'
                 bat 'mvn -B clean package -DskipTests'
             }
         }
