@@ -16,8 +16,6 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-				bat 'whoami'
-                bat 'podman info'
                 bat 'mvn -B clean package -DskipTests'
             }
         }
@@ -34,6 +32,11 @@ pipeline {
         stage('Test') {
             steps {
                 bat 'java -cp target\\zipnest.jar com.tcs.zipnest.test.CrudTest'
+            }
+        }
+        stage('Image Build') {
+            steps {
+                bat 'podman build -t zipnest:%BUILD_NUMBER% .'
             }
         }
     }
