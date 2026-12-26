@@ -39,6 +39,11 @@ pipeline {
                 bat 'podman build -t zipnest:%BUILD_NUMBER% .'
             }
         }
+         stage('Image Push') {
+            steps {
+                bat 'podman push --tls-verify=false zipnest:%BUILD_NUMBER% localhost:5000/zipnest:%BUILD_NUMBER%'
+            }
+        }
     }
 
     post {
