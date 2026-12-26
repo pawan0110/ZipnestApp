@@ -17,6 +17,7 @@ pipeline {
         stage('Build') {
             steps {
 				bat 'whoami'
+                bat 'podman info'
                 bat 'mvn -B clean package -DskipTests'
             }
         }
