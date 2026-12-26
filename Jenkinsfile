@@ -44,6 +44,11 @@ pipeline {
                 bat 'podman push --tls-verify=false zipnest:%BUILD_NUMBER% localhost:5000/zipnest:%BUILD_NUMBER%'
             }
         }
+        stage('Deploy to Dev') {
+            steps {
+                bat 'podman run --rm --tls-verify=false -e DB_PASSWORD -e DB_URL=jdbc:postgresql://host.containers.internal:5432/zipnestDB localhost:5000/zipnest:%BUILD_NUMBER%'
+            }
+        }
     }
 
     post {
