@@ -16,7 +16,17 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                bat 'mvn -B clean package'
+                bat 'mvn -B clean package -DskipTests'
+            }
+        }
+        stage('Unit Test') {
+            steps {
+                bat 'mvn -B test'
+            }
+            post {
+                always {
+                    junit 'target/surefire-reports/*.xml'
+                }
             }
         }
         stage('Test') {
