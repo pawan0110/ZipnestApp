@@ -63,6 +63,19 @@ pipeline {
                 bat 'podman run --rm --tls-verify=false -e DB_PASSWORD -e DB_URL=jdbc:postgresql://host.containers.internal:5432/zipnestDB localhost:5000/zipnest:%BUILD_NUMBER%'
             }
         }
+         stage('Approval') {
+            steps {
+                timeout(time: 10, unit: 'MINUTES') {
+                    input message: "Promote zipnest:${env.BUILD_NUMBER}?", ok: 'Approve'
+                }
+            }
+        }
+        stage('Promote') {
+            steps {
+                bat 'podman tag localhost:5000/zipnest:%BUILD_NUMBER% localhost:5000/zipnest:qa'
+                bat 'podman push --tls-verify=false localhost:5000/zipnest:qa'
+            }
+        }
     }
 
     post {
