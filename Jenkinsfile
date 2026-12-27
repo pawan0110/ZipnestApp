@@ -29,6 +29,20 @@ pipeline {
                 }
             }
         }
+        stage('SonarQube Scan') {
+            steps {
+                withSonarQubeEnv('sonarqube') {
+                    bat 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=zipnest'
+                }
+            }
+        }
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
         stage('Test') {
             steps {
                 bat 'java -cp target\\zipnest.jar com.tcs.zipnest.test.CrudTest'
@@ -39,7 +53,7 @@ pipeline {
                 bat 'podman build -t zipnest:%BUILD_NUMBER% .'
             }
         }
-         stage('Image Push') {
+        stage('Image Push') {
             steps {
                 bat 'podman push --tls-verify=false zipnest:%BUILD_NUMBER% localhost:5000/zipnest:%BUILD_NUMBER%'
             }
